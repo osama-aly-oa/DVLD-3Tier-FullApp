@@ -1,148 +1,73 @@
-# 🚗 Driving License Management System (DVLD)
+<div align="center">
 
-**A full-stack Windows Forms application built on .NET Framework and ADO.NET** for the **Driving & Vehicle License Department (DVLD)**.  
-This system streamlines the issuance, renewal, replacement, and management of driver and vehicle licenses, with integrated eligibility checks, test scheduling, and centralized applicant records.
+# DVLD
 
----
+**Driving licence management for Windows**
 
-## 📋 Table of Contents
-- [Overview](#-overview)
-- [Key Features](#-key-features)
-- [Architecture](#-architecture)
-- [Tech Stack](#-tech-stack)
-- [Database Design](#-database-design)
-- [Installation & Setup](#-installation--setup)
-- [Usage](#-usage)
-- [Screenshots](#-screenshots)
+C# &nbsp; · &nbsp; Windows Forms &nbsp; · &nbsp; .NET Framework 4.8 &nbsp; · &nbsp; ADO.NET &nbsp; · &nbsp; SQL Server
 
----
+[Screen tour · 28 seconds](Project_Screenshots/DVLD_Screen_Tour.mp4) &nbsp; / &nbsp; [Architecture](#architecture) &nbsp; / &nbsp; [Run locally](#run-locally) &nbsp; / &nbsp; [Checks](#checks)
 
-## 📝 Overview
-The **DVLD** system is designed to automate and manage the complete lifecycle of driving and vehicle licenses.  
-It supports:
-- First-time license issuance
-- Renewals and replacements
-- International license management
-- Test scheduling and results tracking
-- Centralized applicant and user management
-- Requests, fees, and fines handling
+</div>
 
-The application ensures compliance with eligibility rules such as **minimum age requirements**, **unique national ID verification**, and **test prerequisites**.
+A licensing clerk can open an application, schedule the next driving test and check whether a driver qualifies for a licence. DVLD also handles renewals, replacements, international licences and detention records.
 
----
+[![The applications list shows which test can be scheduled for the selected request](Project_Screenshots/license-applications-list.png)](Project_Screenshots/license-applications-list.png)
 
-## ✨ Key Features
+## From application to licence
 
-### License Services
-- **Issuance**: First-time, renewal, replacement (lost/damaged), and international licenses.
-- **Eligibility Checks**: Age, prior license ownership, and pending requests.
-- **Test Management**: Vision, theory, and practical tests with scheduling, results, and retakes.
-- **Fines & Penalties**: License suspension and release after fine payment.
+| Choose a licence class | Schedule a vision test | Inspect a licence |
+|:---:|:---:|:---:|
+| [![Local licence class selector](Project_Screenshots/new-license-application-tab.png)](Project_Screenshots/new-license-application-tab.png) | [![Test progress and appointments](Project_Screenshots/vision-test-appointments.png)](Project_Screenshots/vision-test-appointments.png) | [![Replacement licence and validity dates](Project_Screenshots/license-details.png)](Project_Screenshots/license-details.png) |
 
-### Applicant & User Management
-- Centralized applicant records linked by **unique national ID**.
-- CRUD operations for system users with role-based permissions.
-- Prevents duplicate applicant entries.
+The [screen tour](Project_Screenshots/DVLD_Screen_Tour.mp4) uses four screenshots from the application. The last screen shows a separate replacement record.
 
-### Requests & Payments
-- Tracks all service requests with status (New, Cancelled, Completed).
-- Calculates and records service fees.
-- Links payments to requests and applicants.
+## Architecture
 
----
+| Project | Responsibility |
+|---|---|
+| [DVLD](DVLD.csproj) | Windows Forms screens for people, applications, appointments and licences |
+| [DVLD_Buisness](DVLD_Buisness) | Application workflows and eligibility rules |
+| [DVLD_DataAccess](DVLD_DataAccess) | Parameterised SQL commands and database transactions |
 
-## 🏗 Architecture
-**3-Tier Architecture** for maintainability and scalability:
-1. **Presentation Layer** – Windows Forms UI
-2. **Business Logic Layer (BLL)** – Core rules, validations, and workflows
-3. **Data Access Layer (DAL)** – ADO.NET-based SQL Server integration
+**What happens if the application changes while the form is open?** The [eligibility rule](DVLD_Buisness/clsLocalDrivingLicenseApplication.cs) requires a new request, a pass in each of the three required tests and no active licence in the same class. When the clerk clicks Issue, the [data layer](DVLD_DataAccess/FirstLicenseData.cs) reads the current records again inside a SQL transaction. Creating a driver if needed, issuing the licence and completing the application succeed or roll back together.
 
----
+[Database diagram](DVLD_Database.png) · [All screenshots](Project_Screenshots)
 
-## 🛠 Tech Stack
-| Layer              | Technology |
-|--------------------|------------|
-| UI / Frontend      | Windows Forms (.NET Framework) |
-| Business Logic     | C# |
-| Data Access        | ADO.NET |
-| Database           | SQL Server |
-| Version Control    | Git / GitHub |
+## Run locally
 
----
+Use Windows, Visual Studio 2022 with **.NET desktop development**, the .NET Framework 4.8 targeting pack and SQL Server.
 
-## 🗄 Database Design
-Relational schema with key entities:
-- **People** – Applicant details (National ID, name, DOB, contact info, photo)
-- **Requests** – Service requests with type, status, and fees
-- **Licenses** – License details, category, validity, and status
-- **Tests** – Vision, theory, and practical test records
-- **Payments** – Linked to requests and services
-- **Users** – System accounts with roles and permissions
+1. Clone the project and open its root folder.
 
-![DVLD Database ERD](DVLD_Database.png)
----
-
-## ⚙ Installation & Setup
-
-### Prerequisites
-- Windows OS
-- Visual Studio (with .NET Framework support)
-- SQL Server (Express or higher)
-- Git
-
-### Steps
-1. **Clone the repository**
-   ```bash
+   ```powershell
    git clone https://github.com/osama-aly-oa/DVLD-3Tier-FullApp.git
+   cd DVLD-3Tier-FullApp
+   ```
 
-2. **Open the solution in Visual Studio**  
-   The solution contains:
-   - `DVLD` – Windows Forms UI (startup project)  
-   - `DVLD_Buisness` – Business Logic Layer (BLL)  
-   - `DVLD_DataAccess` – Data Access Layer (DAL)  
+2. In SQL Server Management Studio, restore [DVLD.bak](DVLD_DB/DVLD.bak) as **DVLD** on a development instance. Use a fresh database to avoid overwriting existing data.
+3. The default connection uses Windows authentication on the local default instance. For another instance, set the environment variable before starting Visual Studio from the same shell.
 
-3. **Restore NuGet packages**  
-   - In Visual Studio, go to `Tools → NuGet Package Manager → Manage NuGet Packages for Solution` and restore any missing packages.
+   ```powershell
+   $env:DVLD_CONNECTION_STRING = 'Server=.\SQLEXPRESS;Database=DVLD;Integrated Security=True;'
+   Start-Process .\DVLD.sln
+   ```
 
-4. **Restore the database**
-   - Open SQL Server Management Studio (SSMS).  
-   - Right‑click **Databases** → **Restore Database**.  
-   - Select **Device** and browse to the `.bak` file in DVLD_DB folder.  
-   - Restore the database (e.g., name it `DVLD_DB`).
+4. Set **DVLD** as the startup project, build the solution and press **F5**. Sign in with an active application account from your development database.
 
-5. **Update the connection string**  
-   - Open `App.config` in the Presentation Layer project.  
-   - Update the `connectionString` to match your SQL Server instance and restored database name:
+## Checks
 
-   ```xml
-   <connectionStrings>
-       <add name="DVLD_DB"
-            connectionString="Data Source=YOUR_SERVER_NAME;Initial Catalog=DVLD;Integrated Security=True" 
-            providerName="System.Data.SqlClient" />
-   </connectionStrings>
-  - OR use the original connection code
-    
-## 🚀 Usage
+From a Visual Studio Developer PowerShell window, build in Release mode and run the eligibility checks.
 
-1. **Login** with valid system credentials.
-2. **Manage Applicants** – Add or search by National ID.
-3. **Create Requests** – Select service type, verify eligibility, and process payment.
-4. **Schedule Tests** – Assign dates and record results.
-5. **Issue Licenses** – Upon successful test completion and fee payment.
-6. **Manage Users & People** – Create, add, edit, or delete accounts.
+```powershell
+msbuild DVLD.sln /t:Rebuild /p:Configuration=Release
+powershell.exe -NoProfile -File .\Verification\Check.ps1
+```
 
+For database checks, install SQL Server Express LocalDB and run the following command in a fresh process.
 
-## 📸 Screenshots
+```powershell
+powershell.exe -NoProfile -File .\Verification\Check.ps1 -WithLocalDB
+```
 
-All screenshots are stored in the [`/screenshots`](https://github.com/osama-aly-oa/DVLD-3Tier-FullApp/tree/main/Project_Screenshots) folder of this repository.
-
-Click the link above to view:
-- Login Form
-- Applicant Management
-- License Issuance
-- Test Scheduling
-- User Management
-
-
-
-
+The [check script](Verification/Check.ps1) creates a temporary database with a small test schema and removes it afterwards. It covers duplicate test passes, rollback on a failed status update, successful issuance and repeat submissions. It does not exercise the Windows Forms UI or restore the full backup.

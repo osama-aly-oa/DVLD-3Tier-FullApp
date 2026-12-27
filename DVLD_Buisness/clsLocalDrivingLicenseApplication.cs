@@ -297,56 +297,18 @@ namespace DVLD_Buisness
             return clsTest.PassedAllTests (LocalDrivingLicenseApplicationID) ;
         }
         
-        public int IssueLicenseForTheFirtTime(string Notes, int CreatedByUserID)
+        public static bool CanIssueFirstLicense(enApplicationStatus status, int passedTypes, bool hasActiveLicense)
         {
-            int DriverID = -1;
+            return status == enApplicationStatus.New && passedTypes == 3 && !hasActiveLicense;
+        }
 
-            clsDriver Driver =clsDriver.FindByPersonID(this.ApplicantPersonID);
-
-            if (Driver == null)
-            {
-                //we check if the driver already there for this person.
-                Driver = new clsDriver();
-               
-                Driver.PersonID= this.ApplicantPersonID;
-                Driver.CreatedByUserID= CreatedByUserID;
-                if (Driver.Save())
-                {
-                    DriverID= Driver.DriverID;
-                }
-                else
-                {
-                    return -1;
-                }
-            }
-            else
-            {
-                DriverID= Driver.DriverID;
-            }
-            //now we diver is there, so we add new licesnse
-            
-            clsLicense License= new clsLicense();
-            License.ApplicationID = this.ApplicationID;
-            License.DriverID= DriverID;
-            License.LicenseClass = this.LicenseClassID;
-            License.IssueDate=DateTime.Now;
-            License.ExpirationDate = DateTime.Now.AddYears(this.LicenseClassInfo.DefaultValidityLength);
-            License.Notes = Notes;
-            License.PaidFees = this.LicenseClassInfo.ClassFees;
-            License.IsActive= true;
-            License.IssueReason = clsLicense.enIssueReason.FirstTime;
-            License.CreatedByUserID= CreatedByUserID;
-
-            if (License.Save())
-            {
-                //now we should set the application status to complete.
-                this.SetComplete();
-
-                return License.LicenseID;
-            }
-               
-            else
-                return -1;
+        public int IssueLicenseForTheFirstTime(string notes, int createdByUserId)
+        {
+            int id = FirstLicenseData.Issue(LocalDrivingLicenseApplicationID, ApplicationID,
+                ApplicantPersonID, LicenseClassID, notes, createdByUserId,
+                (status, count, active) => CanIssueFirstLicense((enApplicationStatus)status, count, active));
+            if (id > 0) ApplicationStatus = enApplicationStatus.Completed;
+            return id;
         }
 
         public bool IsLicenseIssued()

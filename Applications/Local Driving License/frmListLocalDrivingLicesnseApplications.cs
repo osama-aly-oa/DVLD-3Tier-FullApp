@@ -275,18 +275,27 @@ namespace DVLD.Tests
 
         private void cmsApplications_Opening(object sender, CancelEventArgs e)
         {
+            if (dgvLocalDrivingLicenseApplications.CurrentRow == null)
+            {
+                e.Cancel = true;
+                return;
+            }
+
             int LocalDrivingLicenseApplicationID = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[0].Value;
             clsLocalDrivingLicenseApplication LocalDrivingLicenseApplication =
                     clsLocalDrivingLicenseApplication.FindByLocalDrivingAppLicenseID
                                                     (LocalDrivingLicenseApplicationID);
 
-            int TotalPassedTests = (int)dgvLocalDrivingLicenseApplications.CurrentRow.Cells[5].Value;
+            if (LocalDrivingLicenseApplication == null)
+            {
+                e.Cancel = true;
+                return;
+            }
 
             bool LicenseExists = LocalDrivingLicenseApplication.IsLicenseIssued();
+            issueDrivingLicenseFirstTimeToolStripMenuItem.Enabled = clsLocalDrivingLicenseApplication.CanIssueFirstLicense(
+                LocalDrivingLicenseApplication.ApplicationStatus, LocalDrivingLicenseApplication.GetPassedTestCount(), LicenseExists);
 
-            //Enabled only if person passed all tests and Does not have license. 
-            issueDrivingLicenseFirstTimeToolStripMenuItem.Enabled = (TotalPassedTests == 3) && !LicenseExists;
-            
             showLicenseToolStripMenuItem.Enabled = LicenseExists;
             editToolStripMenuItem.Enabled = !LicenseExists && (LocalDrivingLicenseApplication.ApplicationStatus == clsApplication.enApplicationStatus.New);
             ScheduleTestsMenue.Enabled = !LicenseExists;

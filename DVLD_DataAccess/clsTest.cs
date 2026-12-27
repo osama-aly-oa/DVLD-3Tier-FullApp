@@ -296,10 +296,10 @@ namespace DVLD_DataAccess
 
             SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-            string query = @"SELECT PassedTestCount = count(TestTypeID)
+            string query = @"SELECT PassedTestCount = COUNT(DISTINCT TestAppointments.TestTypeID)
                          FROM Tests INNER JOIN
                          TestAppointments ON Tests.TestAppointmentID = TestAppointments.TestAppointmentID
-						 where LocalDrivingLicenseApplicationID =@LocalDrivingLicenseApplicationID and TestResult=1";
+						 where LocalDrivingLicenseApplicationID =@LocalDrivingLicenseApplicationID and TestResult=1 AND TestAppointments.TestTypeID IN (1,2,3)";
 
             SqlCommand command = new SqlCommand(query, connection);
 

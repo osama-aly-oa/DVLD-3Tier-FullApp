@@ -44,22 +44,15 @@ namespace DVLD.DriverLicense
             }
 
 
-            if (!_LocalDrivingLicenseApplication.PassedAllTests())
+            if (!clsLocalDrivingLicenseApplication.CanIssueFirstLicense(
+                _LocalDrivingLicenseApplication.ApplicationStatus,
+                _LocalDrivingLicenseApplication.GetPassedTestCount(),
+                _LocalDrivingLicenseApplication.IsLicenseIssued()))
             {
-
-                MessageBox.Show("Person Should Pass All Tests First.", "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                this.Close();
+                MessageBox.Show("Issuing a license requires a new application, three passed tests and no active license for this class.",
+                    "Not allowed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                Close();
                 return;
-            }
-
-            int LicenseID = _LocalDrivingLicenseApplication.GetActiveLicenseID();
-            if (LicenseID !=-1)
-            {
-                 
-                MessageBox.Show("Person already has License before with License ID=" + LicenseID.ToString() , "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                this.Close();
-                return;
-
             }
 
             ctrlDrivingLicenseApplicationInfo1.LoadApplicationInfoByLocalDrivingAppID(_LocalDrivingLicenseApplicationID);
@@ -70,7 +63,7 @@ namespace DVLD.DriverLicense
 
         private void btnIssueLicense_Click(object sender, EventArgs e)
         {
-            int LicenseID=  _LocalDrivingLicenseApplication.IssueLicenseForTheFirtTime(txtNotes.Text.Trim(),clsGlobal.CurrentUser.UserID);
+            int LicenseID=  _LocalDrivingLicenseApplication.IssueLicenseForTheFirstTime(txtNotes.Text.Trim(),clsGlobal.CurrentUser.UserID);
 
             if (LicenseID != -1)
             {
@@ -81,8 +74,8 @@ namespace DVLD.DriverLicense
             }
               else
             {
-                MessageBox.Show("License Was not Issued ! " ,
-                 "Faild", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Could not issue the license. Refresh the application and check the test results and license status." ,
+                 "Issue failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
         }
