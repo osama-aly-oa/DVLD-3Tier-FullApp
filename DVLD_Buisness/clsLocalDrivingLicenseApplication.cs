@@ -13,8 +13,8 @@ namespace DVLD_Buisness
     public   class clsLocalDrivingLicenseApplication : clsApplication
 
     {
-        public enum enMode { AddNew = 0, Update = 1 };
-        public enMode Mode = enMode.AddNew;
+        public new enum enMode { AddNew = 0, Update = 1 };
+        public new enMode Mode = enMode.AddNew;
 
         public int LocalDrivingLicenseApplicationID { set; get; }
         public int LicenseClassID { set; get; }
@@ -135,7 +135,7 @@ namespace DVLD_Buisness
 
         }
 
-        public bool  Save()
+        public new bool  Save()
         {
           
            //Because of inheritance first we call the save method in the base class,
@@ -174,7 +174,7 @@ namespace DVLD_Buisness
             return clsLocalDrivingLicenseApplicationData.GetAllLocalDrivingLicenseApplications();
         }
 
-        public  bool Delete()
+        public new  bool Delete()
         {
             bool IsLocalDrivingApplicationDeleted = false;
             bool IsBaseApplicationDeleted = false;

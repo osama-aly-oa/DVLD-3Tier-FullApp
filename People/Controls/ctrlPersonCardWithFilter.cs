@@ -62,7 +62,6 @@ namespace DVLD.Controls
         }
 
        
-        private int _PersonID = -1;
 
         public int PersonID  
         {

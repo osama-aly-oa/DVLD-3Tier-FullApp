@@ -18,7 +18,6 @@ namespace DVLD.Tests
         private int _AppointmentID;
         private clsTestType.enTestType _TestType;
 
-        private int _TestID = -1;
         private clsTest _Test;
 
 

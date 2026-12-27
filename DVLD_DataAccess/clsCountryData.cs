@@ -47,7 +47,7 @@ namespace DVLD_DataAccess
 
 
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     //Console.WriteLine("Error: " + ex.Message);
                     isFound = false;
@@ -96,7 +96,7 @@ namespace DVLD_DataAccess
 
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //Console.WriteLine("Error: " + ex.Message);
                 isFound = false;
@@ -136,7 +136,7 @@ namespace DVLD_DataAccess
 
             }
 
-            catch (Exception ex)
+            catch (Exception)
             {
                 // Console.WriteLine("Error: " + ex.Message);
             }

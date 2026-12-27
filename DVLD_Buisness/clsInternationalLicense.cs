@@ -9,8 +9,8 @@ namespace DVLD_Buisness
     public class clsInternationalLicense:clsApplication
     {
 
-        public enum enMode { AddNew = 0, Update = 1 };
-        public enMode Mode = enMode.AddNew;
+        public new enum enMode { AddNew = 0, Update = 1 };
+        public new enMode Mode = enMode.AddNew;
 
         public clsDriver DriverInfo;
         public int InternationalLicenseID { set; get; }  
@@ -131,7 +131,7 @@ namespace DVLD_Buisness
 
         }
 
-        public bool Save()
+        public new bool Save()
         {
 
             //Because of inheritance first we call the save method in the base class,

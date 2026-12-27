@@ -67,7 +67,7 @@ namespace DVLD_DataAccess
 
 
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     //Console.WriteLine("Error: " + ex.Message);
                     isFound = false;
@@ -107,7 +107,7 @@ namespace DVLD_DataAccess
 
                 }
 
-                catch (Exception ex)
+                catch (Exception)
                 {
                     // Console.WriteLine("Error: " + ex.Message);
                 }
@@ -156,7 +156,7 @@ namespace DVLD_DataAccess
 
             }
 
-            catch (Exception ex)
+            catch (Exception)
             {
                 // Console.WriteLine("Error: " + ex.Message);
             }
@@ -234,7 +234,7 @@ namespace DVLD_DataAccess
                 }
             }
 
-            catch (Exception ex)
+            catch (Exception)
             {
                 //Console.WriteLine("Error: " + ex.Message);
 
@@ -294,7 +294,7 @@ namespace DVLD_DataAccess
                 rowsAffected = command.ExecuteNonQuery();
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //Console.WriteLine("Error: " + ex.Message);
                 return false;
@@ -340,7 +340,7 @@ namespace DVLD_DataAccess
                 }
             }
 
-            catch (Exception ex)
+            catch (Exception)
             {
                 //Console.WriteLine("Error: " + ex.Message);
 
@@ -378,7 +378,7 @@ namespace DVLD_DataAccess
                 rowsAffected = command.ExecuteNonQuery();
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //Console.WriteLine("Error: " + ex.Message);
                 return false;
