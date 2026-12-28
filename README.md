@@ -6,7 +6,9 @@
 
 C# &nbsp; · &nbsp; Windows Forms &nbsp; · &nbsp; .NET Framework 4.8 &nbsp; · &nbsp; ADO.NET &nbsp; · &nbsp; SQL Server
 
-[Screen tour · 28 seconds](Project_Screenshots/DVLD_Screen_Tour.mp4) &nbsp; / &nbsp; [Architecture](#architecture) &nbsp; / &nbsp; [Run locally](#run-locally) &nbsp; / &nbsp; [Checks](#checks)
+[![DVLD screen tour showing the application, test appointment and licence record](Project_Screenshots/DVLD_Preview.gif)](https://cdn.jsdelivr.net/gh/osama-aly-oa/DVLD-3Tier-FullApp@797a819c0b4c81b0dc378f65973c089b55d2784d/Project_Screenshots/DVLD_Screen_Tour.mp4)
+
+[**Watch screen tour · 0:28**](https://cdn.jsdelivr.net/gh/osama-aly-oa/DVLD-3Tier-FullApp@797a819c0b4c81b0dc378f65973c089b55d2784d/Project_Screenshots/DVLD_Screen_Tour.mp4) &nbsp; / &nbsp; [Architecture](#architecture) &nbsp; / &nbsp; [Run locally](#run-locally) &nbsp; / &nbsp; [Checks](#checks)
 
 </div>
 
@@ -20,7 +22,7 @@ A licensing clerk can open an application, schedule the next driving test and ch
 |:---:|:---:|:---:|
 | [![Local licence class selector](Project_Screenshots/new-license-application-tab.png)](Project_Screenshots/new-license-application-tab.png) | [![Test progress and appointments](Project_Screenshots/vision-test-appointments.png)](Project_Screenshots/vision-test-appointments.png) | [![Replacement licence and validity dates](Project_Screenshots/license-details.png)](Project_Screenshots/license-details.png) |
 
-The [screen tour](Project_Screenshots/DVLD_Screen_Tour.mp4) uses four screenshots from the application. The last screen shows a separate replacement record.
+The [screen tour](https://cdn.jsdelivr.net/gh/osama-aly-oa/DVLD-3Tier-FullApp@797a819c0b4c81b0dc378f65973c089b55d2784d/Project_Screenshots/DVLD_Screen_Tour.mp4) uses four screenshots from the application. The last screen shows a separate replacement record.
 
 ## Architecture
 
